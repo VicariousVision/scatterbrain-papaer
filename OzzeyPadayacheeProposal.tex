@@ -1,0 +1,1160 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% DSC4830 LaTeX Preamble
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[a4paper,12pt]{article}
+
+% ============================================================
+% Page layout and spacing
+% ============================================================
+\usepackage[
+    top=2.54cm,
+    bottom=2.54cm,
+    left=2.54cm,
+    right=2.54cm
+]{geometry}
+
+\usepackage{setspace}
+\onehalfspacing
+
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+% ============================================================
+% Language, fonts and encoding
+% ============================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{newunicodechar}
+\usepackage{url}
+\newunicodechar{̧}{\c{}}
+
+% ============================================================
+% Mathematics
+% ============================================================
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{bm}
+\usepackage{mathrsfs}
+\usepackage{dsfont}
+
+\numberwithin{equation}{section}
+
+% ============================================================
+% Tables
+% ============================================================
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{threeparttable}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{siunitx}
+\usepackage{pdflscape}
+
+\sisetup{
+    detect-all,
+    round-mode      = places,
+    round-precision = 4
+}
+
+\setlength{\arrayrulewidth}{0.25mm}
+\setlength{\tabcolsep}{8pt}
+\renewcommand{\arraystretch}{1.25}
+
+% ============================================================
+% Figures, graphics and diagrams
+% ============================================================
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{tikz}
+\usepackage{pgfplots}
+
+\pgfplotsset{compat=1.18}
+
+\usetikzlibrary{
+    positioning,
+    intersections,
+    pgfplots.fillbetween,
+    calc,
+    arrows.meta,
+    shapes.geometric
+}
+
+% ============================================================
+% Colours and highlighting
+% ============================================================
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{soul}
+
+\definecolor{headingblue}{HTML}{00008B}
+\definecolor{unisaBlue}{HTML}{003366}
+\definecolor{unisaGold}{HTML}{C9A227}
+\definecolor{titleBoxGray}{HTML}{F4F4F4}
+\definecolor{tableGray}{gray}{0.90}
+\definecolor{unisaYellow}{RGB}{255,204,50}
+\definecolor{lightYellow}{RGB}{255,238,150}
+\definecolor{lightGray}{gray}{0.9}
+
+\sethlcolor{green!30}
+
+% ============================================================
+% Lists
+% ============================================================
+\usepackage{enumitem}
+\usepackage{mdframed}
+
+
+\setlist[itemize]{leftmargin=1.5em}
+\setlist[enumerate]{leftmargin=1.5em}
+
+% ============================================================
+% Appendices
+% ============================================================
+\usepackage[toc,title]{appendix}
+
+% ============================================================
+% Bibliography
+% ============================================================
+%\usepackage{natbib}
+%\bibliographystyle{apalike}
+
+\usepackage[
+    backend=biber,
+    style=apa,
+    natbib=true,
+    doi=true,
+    url=true,
+    isbn=false,
+    maxbibnames=99
+]{biblatex}
+\setlength{\bibitemsep}{1.2\baselineskip plus .5\baselineskip minus .2\baselineskip}
+\addbibresource{02_References.bib}
+
+
+\usepackage[
+    colorlinks=true,
+    linkcolor=unisaBlue,
+    citecolor=unisaBlue,
+    urlcolor=unisaBlue
+]{hyperref}
+% ============================================================
+% Headers and footers
+% ============================================================
+\usepackage{fancyhdr}
+
+\pagestyle{fancy}
+\fancyhf{}
+\cfoot{\thepage}
+
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% ============================================================
+% Section heading styles
+% ============================================================
+\usepackage{titlesec}
+
+\titleformat{\section}[block]{\color{headingblue}\Large\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\color{headingblue}\large\bfseries}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}{\color{headingblue}\normalsize\bfseries}{\thesubsubsection}{1em}{}
+
+% ============================================================
+% Author and affiliation
+% ============================================================
+\usepackage{authblk}
+
+% ============================================================
+% Hyperlinks
+% ============================================================
+
+
+\urlstyle{same}
+\usepackage{cleveref}
+
+%\newcommand{\harvardurl}[1]{\url{#1}}
+
+% ============================================================
+% Footnote style
+% ============================================================
+\renewcommand{\thefootnote}{\textcolor{red}{\arabic{footnote}}}
+
+% ============================================================
+% Theorem environments
+% ============================================================
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% ============================================================
+% Mathematical operators
+% ============================================================
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Corr}{Corr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\vecop}{vec}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\sign}{sign}
+\DeclareMathOperator{\VaR}{VaR}
+\DeclareMathOperator{\CVaR}{CVaR}
+\DeclareMathOperator{\ES}{ES}
+
+% ============================================================
+% General mathematical macros
+% ============================================================
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\Real}{\mathbb{R}}
+\newcommand{\Complex}{\mathbb{C}}
+\newcommand{\Natural}{\mathbb{N}}
+
+\newcommand{\mcF}{\mathcal{F}}
+\newcommand{\mcG}{\mathcal{G}}
+\newcommand{\mcH}{\mathcal{H}}
+\newcommand{\mcO}{\mathcal{O}}
+\newcommand{\mcD}{\mathcal{D}}
+\newcommand{\mcV}{\mathcal{V}}
+
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\eps}{\varepsilon}
+
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\Vert#1\right\Vert}
+\newcommand{\set}[1]{\left\{#1\right\}}
+\newcommand{\bracks}[1]{\left[#1\right]}
+\newcommand{\parens}[1]{\left(#1\right)}
+
+% ============================================================
+% Text macros
+% ============================================================
+\newcommand{\OIL}{\textit{\texttt{OIL}}}
+\newcommand{\FX}{\textit{\texttt{FX}}}
+\newcommand{\BOND}{\textit{\texttt{BOND}}}
+\newcommand{\EQUITY}{\textit{\texttt{EQUITY}}}
+\newcommand{\ON}{\textit{\texttt{ON}}}
+\newcommand{\IN}{\textit{\texttt{IN}}}
+
+% ============================================================
+% Custom Xbar command
+% ============================================================
+\makeatletter
+\newcommand {\Xbar}{}
+\DeclareRobustCommand {\Xbar}{%
+    \mathpalette\@Xbar{}%
+}
+\newcommand {\@Xbar}[2]{%
+    \sbox0{$#1\mathrm{X}\m@th$}%
+    \sbox2{$#1X\m@th$}%
+    \rlap{%
+        \hbox to\wd2{%
+            \hfill
+            $\overline{%
+                \vrule width 0pt height\ht0%
+                \kern\wd0%
+            }$%
+        }%
+    }%
+    \copy2%
+}
+\makeatother
+
+% ============================================================
+% Table helper
+% ============================================================
+\newcommand{\colorrow}[2]{%
+    \gdef\do##1{\cellcolor{#2}##1\ignorespaces}%
+    \expandafter\do#1\unskip%
+}
+
+% ============================================================
+% Title, author and affiliation information
+% ============================================================
+\newcommand {\email}[1]{\href{mailto:#1}{#1}}
+
+\title{\textbf{A Knowledge Graph-Enhanced LLM Framework for Semantic Retrieval of Complex South African Financial Regulations}}
+
+\author[1]{%
+    Ozzey Padayachee%
+    \thanks{Corresponding author: \email{64971759@mylife.unisa.ac.za}}%
+}
+
+\affil[1]{%
+    Department of Decision Sciences, College of Economic and Management Sciences,\\
+    University of South Africa
+}
+
+\date{}
+
+
+% ------------------------------------
+%     TITLE PAGE
+% ------------------------------------
+
+\begin{document}
+
+\begin{titlepage}
+\thispagestyle{empty}
+
+\begin{tikzpicture}[remember picture, overlay]
+    \draw[line width=1.2pt, color=unisaBlue]
+        ($(current page.north west) + (1.2cm,-1.2cm)$)
+        rectangle
+        ($(current page.south east) + (-1.2cm,1.2cm)$);
+
+    \draw[line width=0.5pt, color=unisaGold]
+        ($(current page.north west) + (1.35cm,-1.35cm)$)
+        rectangle
+        ($(current page.south east) + (-1.35cm,1.35cm)$);
+\end{tikzpicture}
+
+\begin{center}
+
+    \vspace {0.5cm}
+
+    {\Large\bfseries\color{unisaBlue} UNIVERSITY OF SOUTH AFRICA\par}
+
+    \vspace{0.3cm}
+
+    {\large School of Economic and Financial Sciences\par}
+    \vspace{0.15cm}
+    {\large Department of Decision Sciences\par}
+
+    \vspace{0.5cm}
+
+     {\color{unisaGold}\rule{0.75\textwidth}{1.2pt}}
+
+    \vspace{1.2cm}
+
+    {\Large\bfseries\color{unisaBlue} INTERIM REPORT\par}
+
+    \vspace{0.2cm}
+
+    {\Large\bfseries DSC4830\par}
+
+    \vspace{1.3cm}
+
+    % Title block
+    \begin{minipage}{0.85\textwidth}
+        \centering
+        \setlength{\fboxsep}{12pt}
+        \colorbox{lightGray}{
+        \begin{minipage}{1.0\textwidth}
+            \centering
+            {\Large\bfseries\itshape
+            An Investigation of GraphRAG versus Vector RAG for Question Answering over South African Exchange Control Regulations 
+            \par}
+        \end{minipage}
+        }
+    \end{minipage}
+
+    \vspace{2cm}
+
+    % Student information table
+    \begin{minipage}{0.78\textwidth}
+    \renewcommand{\arraystretch}{1.45}
+    \begin{tabularx}{\textwidth}{>{\bfseries}p{4.2cm} X}
+        \hline
+        Student Name:     & Ozzey Padayachee \\
+        Student Number:   & 64971759 \\
+        Qualification:    & BCom Honours in Operations Research \\
+        Supervisor:       & Prof. KM Malan \\
+        \hline
+    \end{tabularx}
+    \end{minipage}
+
+    \vfill
+
+    % Submission date
+    {\large\bfseries Date of Submission:\par}
+    \vspace{0.2cm}
+    {\large 23 October 2026\par}
+
+    \vspace{1cm}
+
+\end{center}
+
+\end{titlepage}
+
+
+\newpage
+% ------------------------------------
+%     ABSTRACT AND KEYWORDS
+% ------------------------------------
+\addcontentsline{toc}{section}{Abstract}
+
+
+\begin{abstract}
+
+\noindent
+
+Large Language Models (LLMs) have demonstrated considerable potential for legal and regulatory document analysis; however, they remain susceptible to hallucinations, factual inaccuracies, and difficulties in reasoning across the complex relationships embedded within legal texts. These limitations are particularly problematic in the context of South African Reserve Bank financial regulations, where accuracy, traceability, and contextual understanding are essential. Knowledge Graphs (KGs) provide structured representations of entities and their relationships and may offer a mechanism for grounding LLM responses in verifiable regulatory knowledge.\\
+
+This study investigates a knowledge graph enhanced Retrieval Augmented Generation (KG-RAG) framework for the semantic retrieval and reasoning of complex financial regulations. The framework integrates a domain-specific knowledge graph, constructed from selected South African financial regulatory documents, with a Retrieval-Augmented Generation architecture. The knowledge graph aims to capture regulatory entities, concepts, obligations, and their relationships, enabling the language model to access structured contextual information during query processing.
+
+This investigation is evaluated against a conventional vector-based RAG system to determine whether structured knowledge representations improve response accuracy, relevance, explainability, and multi-hop reasoning capabilities. Performance is assessed using a collection of representative regulatory queries together with evaluation measures relating to retrieval quality and answer correctness.\\
+
+The expected contribution of this research is the investigation and use of a framework that demonstrates how knowledge graphs can enhance the reliability and transparency of LLM-based legal information retrieval systems. More broadly, the findings may provide insight into the application of GraphRAG techniques within regulatory and legal domains, particularly in the South African financial sector.\\
+
+
+\noindent
+\textbf{Keywords}: Knowledge Graph, Large Language Models, GraphRAG, Graph Reasoning, Hallucination Reduction, Semantic Retrieval, Retrieval Augmented Generation
+
+\end{abstract}
+
+
+
+
+\newpage
+% ------------------------------------
+%     DECLARARTION
+% ------------------------------------
+
+  \section*{Academic Integrity Declaration}
+  \addcontentsline{toc}{section}{Academic Integrity Declaration}
+
+
+\noindent
+I, \textbf{Ozzey Padayachee}, student number, 64971759, hereby declare that this research proposal titled \textit{``A Knowledge Graph-Enhanced LLM Framework for Semantic Retrieval of Complex South African Financial Regulations''}, is my own work and has not previously been submitted by me for any degree at this or any other institution.\\
+
+In accordance with academic integrity guidelines, I further declare the following:
+
+\begin{enumerate}
+    \item \textbf{Use of AI Tools, Software or Platforms}
+
+    I have used the following AI tools, software, or digital platforms during the course of this research:
+
+    \begin{table}[!htbp]
+    \centering
+    \caption {Use of AI Tools, Software, or Digital Platforms}
+    \small
+    \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.25\textwidth}
+                                    >{\raggedright\arraybackslash}p{0.35\textwidth}
+                                    >{\raggedright\arraybackslash}X}
+    \toprule
+    \textbf{Tool/Platform Name} & \textbf{Purpose of Use} & \textbf{Specific Content Generated} \\
+    \midrule
+    \textit{Google Gemini} & \textit{Improving grammar, writing style and \LaTeX formatting in the final draft} & \textit{Spell check and grammar check on final draft} \\
+    \addlinespace
+    \textit{NotebookLm} & \textit{Organisation of cited papers} & \textit{Created audio summaries to understand papers } \\
+    \addlinespace
+    \bottomrule
+    \end{tabularx}
+    \end{table}
+
+    \item \textbf{Purpose and Scope of AI Use}
+
+    \begin{itemize}
+        \item The AI tools listed above were used to assist in the research process, and not as a substitute for my own critical thinking, academic judgement, or analytical work.
+        
+        \item All AI-generated content has been carefully reviewed, verified, and edited by me to ensure accuracy and academic integrity.
+        
+        \item Where applicable, original sources have been appropriately cited.
+    \end{itemize}
+
+    \item \textbf{Acknowledgement of Responsibility}
+
+    I accept full responsibility for the quality, accuracy, and integrity of this interim research project. I understand that any undisclosed or inappropriate use of AI tools may constitute academic misconduct and may lead to disciplinary action in line with UNISA policies.
+
+\end{enumerate}
+
+\vspace {4em}\noindent
+\hfill%
+\begin{tabular}[t]{c}
+\includegraphics[width=35mm, height=13mm]{Signature.PNG}\\[-4mm]
+  \rule{10em}{0.4pt}\\[-2mm]
+  Ozzey Padayachee\end{tabular}%
+\hfill%
+\begin{tabular}[t]{c}
+   23 October 2026\\[-4mm]
+  \rule{10em}{0.4pt}\\[-2mm]
+  Date
+\end{tabular}%
+\hfill\strut 
+
+
+
+\newpage
+% ------------------------------------
+%     CONTENTS
+% ------------------------------------
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+
+
+\newpage
+% ------------------------------------
+%     SECTION 1 : INTRODUCTION
+% ------------------------------------
+
+\section{Introduction}
+
+In the modern global economy, regulatory compliance, defined as the conformance to a set of laws, regulations, and best practices, has become a fundamental concern for every company looking to invest in foreign markets or move their capital abroad. This burden is particularly heavy for small and medium-sized enterprises (SMEs), which often lack the resources for expensive consulting  and struggle to navigate the complex conditions of selling abroad. Within the South African financial sector, this complexity is exemplified by \hyperref[sarb2026manual]{\textit{Currency and Exchanges Manual for Authorised Dealers}}, hereafter known as "the manual", published by the South African Reserve Bank~\citep{sarb2026manual}, a dense regulatory corpus that governs the permissions and conditions of cross-border transactions. \citet{song2026knowledgegraphassistedllmposttraining} note that legal prose of this nature is notoriously dense, highly contextual, and governed by rules that evolve over time, making accurate interpretation a high-stakes challenge for practitioners.
+
+
+
+
+
+
+\subsection{Background}
+
+
+The advent of large language models (LLMs), such as GPT-4, Claude, and Llama, has introduced transformative potential for text comprehension and content generation. However, these models are frequently criticised for their limited ability to handle knowledge-intensive tasks that require deep domain expertise, \citep{zhang2025survey}. In specialised fields like law and finance, general-purpose LLMs often struggle with technical terminologies and the intricate reasoning patterns required to apply rules to specific facts. A primary risk in these applications is hallucination, where the models generate responses that are contextually plausible but factually inaccurate or legally inconsistent.
+To mitigate these limitations, Retrieval-Augmented Generation (RAG) has emerged as a standard architecture to ground LLM outputs in external, verifiable knowledge bases. Traditional RAG systems typically rely on vector-based retrieval from unstructured text corpora. Although effective for basic information retrieval, these approaches often fail to capture the rich semantic context and nuanced connections inherent in legal documents. For complex regulatory queries, a model must often perform multi-hop reasoning, tracing relationships across different sections of a text or between statutes and specific factual applications.
+ 
+\subsection{Problem Statement}
+
+\noindent
+The South African financial regulatory environment is characterised by a high degree of technical complexity and a dense hierarchical structure. At its core, the manual, a document that spans nearly 300 pages, serves as the primary source for the permissions, conditions, and limits governing cross-border foreign exchange transactions. For South African companies seeking to expand through foreign direct investment (FDI), or for individuals attempting to transfer capital to foreign markets, navigating this manual presents a significant barrier to entry.
+
+The manual encompasses a wide range of specialised domains, including capital transfers for South African companies, the establishment of Domestic Treasury Management Centres, and the administration of Customer Foreign Currency Accounts. Each of these domains is governed by specific thresholds and conditions, such as the R5 billion annual limit for corporate FDI and the requirement that South African investors obtain at least 10 per cent of a foreign target entity's voting rights. These provisions must be interpreted in conjunction with definitions, circulars, and the broader \citep{sarb1961regulations_report}, thereby increasing the complexity of regulatory compliance.
+
+This regulatory density gives rise to several critical challenges for practitioners and businesses:
+
+\begin{enumerate}
+\item \textbf{Inaccessibility and Search Friction.} Regulatory knowledge is currently embedded within flat, unstructured documents such as PDF files, which are not inherently queryable. Conventional keyword-based search methods fail to capture the interdependent nature of regulatory provisions, where a permission in one section may depend upon definitions or conditions specified elsewhere. For example, rules governing capital transfers are contingent upon concepts such as \textit{Common Monetary Area} residency, which in turn is governed by the Multilateral Monetary Agreement~\citep[p.~30]{sarb2026manual}.
+
+\item \textbf{The Authorised Dealer Interpretation Bottleneck.} The manual requires authorised dealers in foreign exchanges to refrain from their own interpretation and to refer complex or ambiguous cases to the Financial Surveillance Department ~\citep[p.~28]{sarb2026manual}. This dependence on human-mediated processes to obtain guidance introduces delays and increases compliance costs, particularly for SMEs that lack dedicated legal or compliance teams.\\
+
+\item \textbf{Logical Reasoning Complexity.} Regulatory compliance frequently requires multi-hop reasoning across several interconnected provisions. For example, a company employing a loop structure to invest in South African assets through an offshore subsidiary must satisfy reporting obligations, maintain appropriate audit trails, and comply with regularisation requirements applicable to structures established before 1 January 2021. Traditional vector-based RAG systems struggle with such tasks because they treat regulatory clauses as independent text fragments rather than as logically connected entities.
+
+\item \textbf{High Stakes of Inaccuracy.} The manual explicitly states that transgressions and non-compliance will be viewed in a serious light and may result in legal action or the withdrawal of transactional authorities. Standard LLMs are susceptible to hallucinations when interpreting highly technical legal language, making them unreliable for regulatory guidance without an appropriate grounding mechanism.
+
+\end{enumerate}
+
+Consequently, there is a need for a retrieval framework capable of transforming flat regulatory documents into a structured knowledge base. This study therefore investigates whether a Knowledge Graph-Enhanced LLM framework can provide the semantic accuracy, multi-hop reasoning capabilities, and traceability required to navigate South African financial regulations more effectively than existing information retrieval approaches.
+
+
+\subsection{Research Objectives}
+
+
+This study is scoped as a proof-of-concept investigation rather than a production-scale implementation. A limited-scope prototype is constructed over a defined subset of the SARB regulatory manual, alongside a comparably scoped vector-based baseline, sufficient to support a controlled empirical comparison on the query set described in \Cref{tab:evaluation_queries}. 
+
+
+\newpage
+% ------------------------------------
+%     SECTION 2 : LITERATURE REVIEW
+% ------------------------------------
+
+\section{Literature Review}
+
+Current research in information retrieval has moved beyond traditional text-based systems toward structured, knowledge-enhanced frameworks to address critical performance gaps in LLMs \citep{han2025retrievalaugmentedgenerationgraphsgraphrag}. While standard RAG grounds models in external text by treating information as independent units, \citet{LocaltoGlobal} show that it frequently fails on sense making queries that require a global understanding of an entire dataset or complex multi-hop logic through the graph.
+
+
+\subsection{Retrieval-Augmented Generation}
+
+RAG is an approach that combines two
+capabilities of modern language models: retrieving relevant information
+and generating fluent text \citep{lewis2020rag}. Rather than relying
+solely on facts encoded in a model's parameters during training, a RAG
+system first searches an external knowledge source (e.g.\ a document
+index) to find passages related to the input query, and then conditions
+a text generation model on those retrieved passages to produce its
+output.
+
+LLMs store knowledge implicitly in their weights,
+creating limitations  they cannot easily expand or
+revise their memory, cannot simply provide insight into
+their predictions, and  produce hallucinated content
+\citep{lewis2020rag}. RAG addresses these issues by pairing a
+generative model with a searchable, external memory, since knowledge
+can be directly revised, expanded and accessed \citep{lewis2020rag}. This offers several
+practical benefits:
+
+\begin{itemize}
+    \item \textbf{Reduced hallucination} -- Outputs are grounded in
+    retrieved text rather than generated purely from memorised
+    parameters.
+    \item \textbf{Updatable knowledge} -- The underlying document
+    index can be replaced without retraining the model, allowing the
+    system's knowledge to be kept current.
+    \item \textbf{Traceability} -- Because outputs are built from
+    retrieved passages, it is possible to identify which documents
+    informed a given answer, providing a degree of interpretability.
+    \item \textbf{Parameter efficiency} -- RAG achieves strong
+    performance with substantially fewer trainable parameters than
+    large parameter models, since it draws on an external index
+    rather than requiring all knowledge to be memorised internally
+    \citep{lewis2020rag}.
+\end{itemize}
+
+
+Formally, this involves \emph{marginalizing} over retrieved
+context rather than conditioning generation on a single retrieved
+passage; the model sums the generator's output probability across all
+top-$K$ retrieved documents, weighting each by the retriever's
+confidence that the document is relevant to the query, 
+\cite{lewis2020rag}.
+
+
+\subsection{Traditional approaches to RAG systems}
+
+The standard RAG pipeline, as described by \cite{Kamalipour2026}, consists of the following three stages:
+
+\subsubsection{Indexing}
+In this stage, unstructured data is cleaned by stripping characters from the data that the models are either unable to parse effectively or contribute no value. Some of the things that are stripped are things like punctuation, document formatting, certain meta data, and stop words. In this stage, all the text is split into chunks called tokens. Tokens can be thought of as a sub-word unit. An important thing to keep in mind is that when doing this process certain splitting parameters can cause you to lose context. For example, if an idea runs the course of multiple sentences, they may be split up into different chunks, so it is important that they need to be coherent when performing the split. Once this is done, the chunks are converted to vectors with an embedding model and stored in a vector database. 
+
+\subsubsection{Retrieval}
+When a user request needs information that is stored in the vector database, the system performs a vector similarity search using cosine similarity, which looks at how close vectors are to vectors in the database. The relevant results for the top-k are then returned and then sent to the LLM to take advantage of its reasoning capabilities to generate a response  \cite{DRAGIN} .
+
+\subsubsection{Generation}
+The results from the top-k selection are then used by the LLM to generate an answer to the users prompts.  
+
+
+
+\subsection{Alternative approaches to RAG}
+With new LLM constantly being trained and updated, it may look like RAG may no longer be needed, but it still has a use case in situations where the use of an LLM is too costly or computationally expensive. \cite{Kamalipour2026} identifies three main areas in which RAG is used. 
+
+\subsubsection{Agentic RAG}
+As LLMs have moved beyond simple question and answering interfaces to being able to use tools, plan and think ahead, a new paradigm arose from the need to automate repetitive tasks to perform work on behalf of users. OpenAI created WebGPT as the first system capable of performing tasks autonomously \cite{WebGPT}. 
+The advantage of Agentic applications to RAG is that it turns the LLM from solely being a generator into a reasoning tool where by it can plan, execute tasks and external use external tools. This paradigm was put forward by \cite{Toolformer} by which they introduce a model that is able to decide which API to call, when and how to call them, and how to use the results in token prediction. Another important paper on this topic is \cite{ReAct} in which the authors  experimented with using an LLM to generate reasoning and task-specific actions. 
+
+\subsubsection{Multimodal RAG}
+The work here looks at extending RAG to non text data, enabling multimodal retrieval and generation (MRAG) to process video, image, and audio \cite{multiragsurvey}, \cite{Multi-RAG}. The use case for these applications is when a users query may be anything other than text.
+
+\subsubsection{Hybrid RAG}
+This aims to unify all previous approaches by making use of agentic and multimodal RAG. From the preprocessing stage, the documents are indexed according to their location. 
+
+\section{Overview of GraphRAG}
+The paper \textit{From Local to Global: A Graph RAG Approach to Query-Focused Summarization} by \cite{LocaltoGlobal} addresses a fundamental limitation in how Artificial Intelligence systems process large volumes of text. 
+
+The standard RAG operates much like a traditional search engine. If a user asks a specific question (e.g., "What was the company's revenue in Q3?"), the system searches for that exact piece of information, retrieves the relevant sentence, and formulates an answer. However, traditional RAG fails at "global" questions such as broad inquiries that require understanding the entire collection of documents, such as "What are the overarching themes in these thousands of reports?" Because the answer is not written in any single location,  a standard RAG system may not be able to retrieve relevant context to provide useful answers. 
+
+To solve this, the researchers developed \textbf{GraphRAG}. Instead of just searching for raw text, GraphRAG uses an LLM to read the entire dataset and build a \textit{Knowledge Graph}.
+
+The system operates in three main steps:
+\begin{enumerate}
+    \item \textbf{Entity Extraction:} It identifies all the key "entities" (people, places, concepts) and the relationships between them.
+    \item \textbf{Community Detection:} Groups closely connected entities into clusters using the Leiden algorithm.
+    \item \textbf{Pre-Summarization:} The LLM writes a short summary for every neighbourhood.
+\end{enumerate}
+When a user asks a broad, global question, GraphRAG does not attempt to read millions of words of raw text. Instead, it reads its own pre-written neighbourhood summaries. 
+
+The primary contribution of this research is a scalable method for "global sense making." The authors proved that by translating unstructured text into a structured KG and summarising its communities, an LLM can accurately answer massive big-picture questions. In their testing, \cite{LocaltoGlobal}, GraphRAG outperforms traditional RAG in summarising large datasets by generating answers that are significantly more comprehensive and diverse.
+
+\subsection{What is a Knowledge Graph?}
+
+Before discussing how knowledge graphs are used to enhance language models, it is useful to first establish what a knowledge graph is in plain terms.
+
+A knowledge graph is a way of representing information as a network of connected facts, rather than as flat, unstructured text. Instead of storing a fact as a sentence buried inside a paragraph, a knowledge graph breaks it down into a \textit{subject}, a \textit{relationship}, and an \textit{object}, for example \textit{Marie Curie} $\rightarrow$ \textit{won} $\rightarrow$ \textit{Nobel Prize}. These three-part statements are known as \textit{triples}, and when many of them are linked together, they form a graph in which entities (people, places, organisations, concepts, or, in this study, regulatory terms and provisions) become nodes, and the relationships between them become the connecting edges \citep{hogan2021knowledgegraphs}. This structure allows both humans and machines to see not just isolated facts, but how those facts relate to one another.
+
+The idea of representing knowledge as a network of connected concepts is not new. Its roots lie in \textit{semantic networks}, a form of knowledge representation developed in the 1960s to model how concepts relate to one another in the human mind, and the term ``knowledge graph'' itself can be traced back to an academic use as early as 1972. However, the term only entered mainstream use following Google's 2012 announcement of the \textit{Google Knowledge Graph}, a system designed to help its search engine understand ``things, not strings'', that is, to recognise that a search for ``Taj Mahal'' could refer to a monument, a musician, or a casino, and to return results based on the intended real-world entity rather than a simple keyword match \citep{singhal2012knowledgegraph}. This announcement can be regarded as the moment the term ``knowledge graph'' gained the popularity it holds today, prompting other major technology companies and, subsequently, the academic community to adopt the concept, despite there being no single, universally agreed technical definition \citep{ehrlinger2016definition}.
+
+\subsubsection{How Knowledge Graphs Are Used}
+
+Since 2012, knowledge graphs have moved beyond search engines and are now used across a wide range of applications. Google's Knowledge Graph itself continues to power the information panels shown alongside search results. E-commerce platforms use similar structures to link products, brands, and customer reviews to support recommendations. Voice assistants and question-answering systems rely on knowledge graphs to trace connections between entities in order to answer questions that require combining more than one fact. Open, collaboratively maintained knowledge graphs such as Wikidata have also become widely used resources for both research and industry applications \citep{hogan2021knowledgegraphs}.
+
+More recently, knowledge graphs have been adopted as a way of grounding large language models in verifiable, structured facts, addressing the tendency of these models to hallucinate when relying solely on their internal, learned knowledge. This is the specific application explored in this study. Rather than using a knowledge graph to power search results or recommendations, this study investigates its use as a structured, verifiable backbone for retrieving and reasoning over South African financial regulations.
+
+\subsubsection{Reasoning Frameworks}
+
+Advanced retrieval and reasoning frameworks are central to recent studies, focusing on how best to present structural data to an LLM for complex interpretation. Frameworks like SubgraphRAG, introduced by \citet{simpleIsEffective}, integrate lightweight multilayer perceptrons (MLPs) with a parallel triple-scoring mechanism to retrieve flexible and query-relevant subgraphs, striking a balance between computational efficiency and reasoning power. 
+
+\subsubsection{Knowledge Representation as a graph}
+
+To move beyond treating regulatory text as flat, unstructured paragraphs, this study represents regulatory knowledge as a \textit{graph}: a network of entities (nodes) connected by explicit relationships (edges). Each fact is captured in its most basic form, a \textit{triple}, consisting of a subject, a relation, and an object \citep{peng2023knowledgegraphs}:
+
+\begin{itemize}
+    \item \textbf{Subject (Head Entity):} The ``thing'' being described, e.g. \textit{Authorised Dealer}.
+    \item \textbf{Predicate (Relation):} The rule or connection between entities, e.g. \texttt{MUST\_REPORT\_TO}.
+    \item \textbf{Object (Tail Entity):} The target of that relationship, e.g. \textit{Financial Surveillance Department}.
+\end{itemize}
+
+Formally, a fact is denoted as a triple $(h, r, t)$, where a head entity ($h$) and a tail entity ($t$) are connected by a directed relation ($r$). For example, a specific \textit{Permission} ($h$) may be linked via the relation \texttt{DERIVES\_FROM} to a \textit{Regulation} ($t$).
+
+The knowledge graph is implemented using \textit{Neo4j}, an existing labelled property graph database in which each node carries a label (e.g. \texttt{Regulation}, \texttt{Entity}, \texttt{Condition}) and a set of properties, and each relationship carries a type (e.g. \texttt{PERMITS}, \texttt{REQUIRES}, \texttt{LIMITS}) that can itself carry properties such as a monetary threshold or an applicable date range. 
+
+
+By connecting many such triples, the graph is intended to support \textit{multihop reasoning}. For example, trace a rule from a specific manual section, through a definition located in a different chapter, to a final reporting obligation rather than treating each passage as an isolated fragment of text.
+
+
+\subsection{The Lynx Project: A Precedent for Compliance-Oriented Legal Knowledge Graphs}
+
+A directly relevant precedent for this study is the Lynx project, a project of the European Union that aimed to build a \textit{Legal Knowledge Graph} (LKG) to support regulatory compliance for European SMEs \citep{montielponsoda2018lynx}. The motivation behind Lynx closely parallels the one that motivates this study. Companies expanding into new markets face compliance questions such as ``how does country X handle an aspect regulated in my country by regulation R?'', and typically lack the internal legal expertise to answer such questions efficiently, particularly relative to larger companies with dedicated legal departments \citep{montielponsoda2018lynx}.
+
+Rather than treating this as a document search problem, Lynx addressed it through a three-stage data value chain \citep{montielponsoda2018lynx}:
+
+\begin{enumerate}
+    \item \textbf{Acquisition:} Legislation, case law, and standards from multiple jurisdictions were gathered into the knowledge graph.
+    \item \textbf{Integration:} A common set of linking, annotation, translation, and summarization  services structured this material within the LKG.
+    \item \textbf{Exploitation:} Three pilot applications, covering data protection, oil and gas/energy standards, and labour law, were built on top of the LKG to demonstrate its practical compliance value.
+\end{enumerate}
+
+Lynx is instructive for this study in two respects. First, it demonstrates that the core problem motivating this study, namely the inaccessibility of dense, fragmented regulatory material to non-specialist users, has already been identified and addressed at scale in a comparable European context, lending external support to the problem motivating this study. Second, it shows that a knowledge graph can be used to structure regulatory and compliance material specifically (as opposed to case law or adjudicative content), which supports the plausibility of applying a similar approach to an administrative regulatory document such as the SARB manual, though this study does not draw on Lynx's specific pilot domains to make that comparison directly.
+
+Where this study differs from Lynx is primarily in scale and scope: Lynx was a multi year, ten partner, multilingual initiative spanning multiple jurisdictions, whereas this study is a proof-of-concept investigation applied to a single regulatory domain within a single jurisdiction, using a modern LLM-based retrieval and reasoning pipeline rather than the linked-data and rule-based NLP services used in Lynx. However, Lynx serves as a useful existence proof that representing fragmented regulatory text as an interlinked knowledge graph is technically viable and practically valuable for compliance-related tasks, a premise this study investigates in the specific context of South African exchange control regulation.
+
+
+\subsection{Current bench marks}
+An important metric in the RAG ecosystem is benchmarking performance at every layer of the architecture. Evaluation frameworks are categorized into component level benchmarks, which test specific elements like the retriever or the embedding model, and end-to-end benchmarks, which assess the final generative output.
+
+\subsubsection{Traditional RAG Benchmarks vs. Multi-Hop Evaluation} Retrieval-augmented generation systems have been evaluated using standard question-answering datasets such as HotpotQA, 2WikiMultiHopQA, and MuSiQue, \cite{xiao2025graphragbench}. For fundamental retrieval layers, embedding models are typically assessed against general benchmarks such as the Massive Text Embedding Benchmark (MTEB), which measures semantic similarity across various tasks \cite{mtebPaper}.
+
+Although these traditional benchmarks excel at assessing single-hop, fact based retrieval, they exhibit significant weaknesses when applied to dense regulatory domains. Standard RAG benchmarks operate under the assumption that documents are flat, independent text fragments. Consequently, they measure how well an embedding model identifies a single chunk of text that matches the semantic relevance to a user query. However, as demonstrated by the introduction of the \textit{MultiHop-RAG} dataset, current embedding models struggle to capture the complex relationships required for multi-hop retrieval \cite{tang2024multihoprag}. For example, when evaluating standard RAG systems on queries requiring inference or cross-document comparison, the retrieval step frequently becomes a bottleneck because a single query embedding cannot effectively map to multiple, distinctly phrased components scattered across a knowledge base.
+
+\subsubsection{GraphRAG Benchmarks} To address the limitations of traditional vector based evaluation, recent research has introduced specialised benchmarks designed specifically for KG-RAG. Notable frameworks include \textit{GraphRAG-Bench}, which evaluates models on domain-specific reasoning and complex multi-hop queries,  \cite{xiao2025graphragbench}, and the comprehensive analysis provided by \textit{GraphRAG-Benchmark} investigates when and why graph based RAG outperforms traditional vector methods,  \cite{xiang2025use}.
+
+\textbf{Strengths of GraphRAG Benchmarks:} The strength of GraphRAG benchmarks is their ability to evaluate structural reasoning and global sense making. Unlike standard benchmarks that only assess if a system found the "right text", GraphRAG benchmarks evaluate whether a system can successfully traverse a network of entities to reconstruct a multi-step logical argument,  \cite{xiang2025use}. Frameworks like GraphRAG-Bench specifically test for domain-specific multi-hop generation, evaluating not just output accuracy but the rationality of the reasoning paths (graph construction, retrieval efficacy, and rationale generation),  \cite{xiao2025graphragbench}. This makes them highly suited for evaluating regulatory compliance systems, where an answer relies on connecting a rule to an overarching statutory definition.
+
+\textbf{Weaknesses of GraphRAG Benchmarks:} Conversely, the primary weakness of GraphRAG benchmarks is their sensitivity to the graph construction phase. GraphRAG evaluations often assume that the underlying knowledge graph is well-structured and extracted accurately. If the initial entity and relationship extraction (performed by an LLM) is noisy or misses critical edges, the entire retrieval chain fails, leading to poor benchmark scores that may reflect pipeline inefficiencies rather than a failure in the model's reasoning capacity,  \cite{xiang2025use}. Additionally, benchmarking GraphRAG systems is computationally expensive; evaluating community summaries and multi-hop graph traversals across millions of tokens requires significantly more API calls to an LLM and processing time compared to standard cosine similarity vector benchmarks.
+
+In summary, traditional RAG benchmarks are computationally efficient and highly effective for evaluating precise localised fact retrieval. However, they penalise queries that require the synthesis  of information across fragmented texts. GraphRAG benchmarks provide a robust solution for evaluating complex reasoning and global summaries; capabilities essential for interpreting the dense and interconnected provisions of the SARB manual. The trade off is that evaluating GraphRAG requires domain specific benchmark sets and significantly higher computational overhead to assess both structural organisation and semantic generation.
+
+ 
+
+
+
+\newpage
+% --------------------------------------------------
+%     SECTION 3 : DATA AND MEASUREMENT PLAN
+% --------------------------------------------------
+
+\section{Data}
+
+The effectiveness of the proposed framework is based on the transformation of  unstructured regulatory text into a structured, machine-readable format. This section details the regulatory corpus, the encoding standards, and the processes used to construct and process the knowledge graph.
+
+\subsection{Regulatory Corpus and Data Sources}
+The system primarily uses the regulatory framework administered by the SARB.
+
+The core data sources include:
+\begin{itemize}
+    \item \textbf{Currency and Exchanges Manual for Authorised Dealers:} This serves as the primary administrative document, detailing the ``permissions, conditions, and limits'' applicable to foreign exchange transactions.
+    
+    \item \textbf{Statutory Legislation:} The foundation of exchange control is the \textit{Currency and Exchanges Act, 1933 (Act No. 9 of 1933)} and the \textit{Exchange Control Regulations of 1961}.
+    
+    \item \textbf{Exchange Control Circulars:} These provide real-time updates and amendments to the Manual, ensuring the system reflects the most current ``permissions and limitations''.
+    
+    \item \textbf{Administrative Guidelines:} Supplemental guidelines for business entities and individuals that set out regulatory conditions in less technical terms.
+\end{itemize}
+
+
+
+
+\subsection{Advantages of a graph based search}
+
+\textbf{Context-Aware Retrieval:} 
+Rather than simple keyword matching, the system will use the graph to perform \textit{multihop reasoning}, tracing logical connections between different sections of the SARB Manual that traditional vector RAG would overlook.
+
+\textbf{Evidence Grounding:} 
+The retriever extracts a relevant \textit{subgraph} containing query-relevant triples. This subgraph is then ``verbalised'' into a natural language description and fed into the LLM’s context window.
+
+\textbf{Explainable Output:} 
+Because the data are handled through structured reasoning paths, the LLM can generate responses that promise to have a higher accuracy than if the model guessed what the next word would be in a probabilistic process.
+
+\textbf{Global Sensemaking:} 
+For broad queries (e.g., ``What are the general conditions for offshore investment?''), the LLM operates via a \textit{map-reduce} process, synthesising information from hierarchical community summaries to ensure comprehensive and diverse answers.
+ 
+
+
+
+\newpage
+% --------------------------------------------------
+%     SECTION 4 : METHODOLOGY 
+% --------------------------------------------------
+
+\section{Research Methodology}
+
+ 
+\subsection{Data Collection} 
+ The primary data source for this study is the South African Reserve Bank Currency and Exchanges Manual for Authorised Dealers. This document is a guide to the official regulatory framework that governs cross-border financial transactions in South Africa. 
+ 
+\subsection{Contents of the Knowledge Graph} 
+ A domain-specific knowledge graph construction is constructed to represent the semantic relationships embedded within the regulations. Important entities such as residents, non-residents, authorised dealers, foreign direct investments, domestic treasury management companies, and customer foreign currency accounts are identified. Relationships between entities are explicitly modelled. Examples of relationships include 
+ 
+ \begin{itemize} 
+
+ \item permits 
+ \item prohibits 
+ \item requires 
+ \item limits 
+ \item applies to
+ \item refers to 
+ \end{itemize} 
+ 
+ This graph structure allows regulatory concepts and their dependencies to be represented as interconnected nodes and edges rather than isolated text fragments. 
+ 
+ \subsection{Development of the Retrieval Framework} 
+The investigation used a classical RAG pipeline that grounds language model responses in
+document content through three phases: indexing, retrieval, and generation. During index-
+ing, documents are parsed, chunked semantically using LangChain's 
+\texttt{Recursive\allowbreak Character\allowbreak TextSplitter} 
+(default 1000 tokens with 200-token overlap), encoded into dense vectors via Ollama's \verb|nomic-embed-text| embedding model, and stored in SQLite with the \verb|sqlite-vec| extension. At query time, the user's question is embedded in the same vector space, and the top-k most similar chunks are retrieved using cosine similarity search. Finally, the retrieved chunks are assembled into a context window and provided to the LLM alongside the original question, enabling it to generate grounded answers that reduce hallucination by constraining responses to document content. Figure \ref{fig:system_architecture_simple}
+ is an overview of this process. 
+ 
+\begin{figure}[H]
+\centering
+
+\begin{tikzpicture}[
+    node distance=1.5cm,
+    box/.style={
+        rectangle, rounded corners=3pt, draw=unisaBlue, thick,
+        fill=unisaBlue!8, text width=6cm, minimum height=1cm,
+        align=center, font=\small
+    },
+    arr/.style={-{Stealth[length=3mm]}, thick, unisaBlue}
+]
+
+\node[box] (corpus) {\textbf{SARB Regulatory Corpus}\\ Manual, Regulations, Circulars};
+\node[box, below=of corpus] (kg) {\textbf{Knowledge Graph}\\ Entities and relationships (Neo4j)};
+\node[box, below=of kg] (query) {\textbf{User Query}};
+\node[box, below=of query] (retrieval) {\textbf{Graph Retrieval}\\ Relevant subgraph extracted};
+\node[box, below=of retrieval] (llm) {\textbf{LLM}\\ Generates response from retrieved context};
+\node[box, below=of llm] (answer) {\textbf{Answer}\\ Grounded and traceable to source regulation};
+
+\draw[arr] (corpus) -- (kg);
+\draw[arr] (kg) -- (query);
+\draw[arr] (query) -- (retrieval);
+\draw[arr] (retrieval) -- (llm);
+\draw[arr] (llm) -- (answer);
+
+\end{tikzpicture}
+
+\caption{Simplified overview of the proposed GraphRAG pipeline}
+\label{fig:system_architecture_simple}
+\end{figure}
+
+ 
+ 
+ \subsection{Baseline System} 
+To determine whether the proposed approach offers measurable improvements, a traditional  RAG system has been compared to GraphRAG.  This baseline served as a benchmark against the KG and LLM approach. Figure  \ref{fig:rag_pipeline} illustrates the process of the RAG based pipeline.
+
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  font=\sffamily\small,
+  >={Stealth[length=2.5mm]},
+  proc/.style={rectangle, rounded corners=4pt, draw=blue!60!black, fill=blue!10,
+               minimum width=4.8cm, minimum height=1.1cm, align=center, thick},
+  model/.style={rectangle, rounded corners=4pt, draw=green!40!black, fill=green!15,
+                minimum width=4.8cm, minimum height=1.1cm, align=center, thick},
+  io/.style={rectangle, draw=gray!70!black, fill=gray!10,
+             minimum width=4.8cm, minimum height=1.1cm, align=center, thick},
+  store/.style={cylinder, shape border rotate=90, aspect=0.2, draw=orange!70!black,
+                fill=orange!20, minimum width=4.8cm, minimum height=1.4cm,
+                align=center, thick},
+  phase/.style={font=\sffamily\bfseries\large},
+  arrow/.style={->, thick},
+  lbl/.style={font=\sffamily\scriptsize\itshape, text=black!70}
+]
+
+% ---------- Ingestion (Left Column, x = 0) ----------
+\node[phase] at (0,6.9) {Document Ingestion};
+
+\node[io]    (upload) at (0,5.4)  {Upload document\\(PDF / TXT)};
+\node[proc]  (parse)  at (0,3.8)  {Parse text};
+\node[proc]  (clean)  at (0,2.2)  {Clean text\\(control chars, hyphenation)};
+\node[proc]  (chunk)  at (0,0.6)  {Chunk text\\(configurable size/overlap)};
+\node[model] (embc)   at (0,-1.0) {Embed chunks};
+\node[store] (db)     at (0,-3.2) {Vector store\\(sqlite-vec)};
+
+\draw[arrow] (upload) -- (parse);
+\draw[arrow] (parse)  -- (clean);
+\draw[arrow] (clean)  -- (chunk);
+\draw[arrow] (chunk)  -- (embc);
+\draw[arrow] (embc)   -- (db);
+
+% ---------- Query Pipeline (Right Column, x = 7.5) ----------
+\node[phase] at (7.5,6.9) {Query Processing};
+
+\node[io]    (question) at (7.5,5.4)  {User question};
+\node[model] (embq)     at (7.5,3.6)  {Embed question\\(same embedding model)};
+\node[proc]  (search)   at (7.5,-3.2) {Vector search\\(cosine similarity, n candidates)};
+\node[proc]  (rank)     at (7.5,-5.0) {Re-score and diversify\\(top-$k$ chunks, default 5)};
+\node[proc]  (prompt)   at (7.5,-6.8) {Build prompt\\(system prompt + question + chunks)};
+\node[model] (llm)      at (7.5,-8.6) {LLM\\(gemini-3.5-flash-lite)};
+\node[io]    (answer)   at (7.5,-10.4){Answer + citations};
+
+\draw[arrow] (question) -- (embq);
+\draw[arrow] (embq)     -- (search);
+\draw[arrow] (search)   -- (rank);
+\draw[arrow] (rank)     -- (prompt);
+\draw[arrow] (prompt)   -- (llm);
+\draw[arrow] (llm)      -- (answer);
+
+% ---------- Cross-Connections ----------
+% 1. Link stored vectors to search phase
+\draw[arrow, orange!80!black] (db.east) -- (search.west)
+  node[lbl, midway, above] {stored vectors};
+
+% 2. Route original question down to prompt builder (clearing the boxes cleanly)
+\draw[arrow, dashed] (question.east) -- ++(1.8,0) |- (prompt.east)
+  node[lbl, pos=0.2, right] {original question};
+
+\end{tikzpicture}
+\caption{Proposed RAG system architecture}
+\label{fig:rag_pipeline}
+\end{figure}
+
+\newpage
+\subsection{Data processing} 
+Due to the nature of the manual, there are chapters, sections, nested lists of different indexing methods that can lead to confusion on how to read it. Figure \ref{fig:sarb_structure}, from  section B.1 on page 38, is an example of the nested structure of the manual:
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.75\linewidth]{sarb_capture.PNG}
+    \caption{Structure of section B.1 in the exchange control manual.}
+    \label{fig:sarb_structure}
+\end{figure}
+
+Both RAG and GraphRAG approach the data structure problem differently. RAG approaches the data by separating them into chunks and each chunk is then embedded into a vector data base, whereas GraphRAG breaks up the data according to semantic relations, nodes, and relations can be predefined or extracted during processing. The advantage of RAG is that it is simple to implement and can be computed and cost efficient if a local model is used to perform the embeddings. The disadvantage of RAG is multifold in that there is no correct way to handle all types of data, specifically textual data.  Problems arise when selecting chunk length where chunks may be too large to compute efficiently, too small which causes the system to lose semantically related chunks or chunk overlap may not be big enough so that data is lost in the chunking process. GraphRAG can eliminate some of these issues by creating a network of related concepts across documents at different levels of  "relatedness", \cite{LocaltoGlobal}, but the cost you pay for this is in compute due to multiple LLM calls that are needed to process the data. In the pure RAG approach I used a local embedding model, SQLite-vec database, local retriever, and will use gemini-3.5-flash-lite  as the LLM used to generate responses. 
+
+
+ 
+ \subsection{Performance Evaluation} 
+ The performance of the two approaches are evaluated using a collection of twenty five representative regulatory questions derived from the exchange control framework the results of which are descriptive of the performance of the system. These questions include both straightforward factual queries and more complex questions that require reasoning across multiple sections of the regulations and must be verified by a human domain expert. The following criteria are used for comparison: 
+ 
+ 
+\begin{table}[htbp]
+\centering
+\caption{Evaluation Metrics, Measurements, and Descriptions for System Assessment}
+\label{tab:evaluation_metrics}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4cm} >{\raggedright\arraybackslash}p{3.5cm} X}
+\toprule
+\textbf{Metric} & \textbf{Measurement} & \textbf{Description / Evaluation Focus} \\
+\midrule
+Retrieval Accuracy &  RAGAS & The extent to which the system retrieves information relevant to the user's query. \\
+\addlinespace
+Answer Correctness & Subject matter expert judge & Whether the generated responses are consistent with the underlying regulations. \\
+\addlinespace
+Multi-Hop Reasoning Capability & Subject matter expert judge & The ability of the system to combine information from multiple interconnected parts of the graph to answer complex questions. \\
+\addlinespace
+Explainability and Traceability & Correct citations & The degree to which the system can provide references and reasoning supporting its conclusions. \\
+\addlinespace
+Hallucination Reduction & Subject matter expert judge & The frequency with which the system generates unsupported or incorrect statements. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+  
+ 
+ \begin{table}[H] \centering \caption{Example of evaluation queries} 
+ 
+ \begin{tabular}{p{4cm}p{9cm}} 
+ \toprule \textbf{Question Type} & \textbf{Example Query} \\ 
+ \midrule
+ Fact Retrieval & What is the annual foreign direct investment limit for South African companies? \\ 
+ Definition Queries & What is a Domestic Treasury Management Company? \\
+ Conditional Reasoning & Under what circumstances may a South African company invest abroad? \\ 
+ Multi-Hop Reasoning & What requirements apply to a loop structure established before 1 January 2021? \\ 
+ Cross-Document Queries & How do the Exchange Control Regulations of 1961 interact with the SARB Currency and Exchanges Manual? \\ 
+ \bottomrule \end{tabular} \label{tab:evaluation_queries} 
+ \end{table} 
+ 
+ The responses generated by both systems are analysed to determine whether the incorporation of structured knowledge improves the quality of the retrieval, reasoning capacity, explainability, and overall accuracy of the answer.
+
+There are five types of ways to evaluate this system. Each type reflects a measure of the quality of the answer and the reasoning capacity of the system. 
+
+
+\begin{table}[htbp]
+\centering
+\caption{Evaluation Query Categories and Test Objectives}
+\label{tab:evaluation_query_types}
+\begin{tabular}{lp{4.2cm}p{4.2cm}p{4.2cm}}
+\toprule
+\textbf{Query Type} & \textbf{Test Objective} & \textbf{Example Query} & \textbf{Expected Answer / Behavior} \\
+\midrule
+\textbf{Type 1} & \raggedright Factual retrieval; tests basic retrieval capabilities where both systems should perform well. & ``What is the maximum amount of Rand notes a resident may export?'' & R100\,000 --- Section B.11(B)(i) \\
+\addlinespace
+\textbf{Type 2} & \raggedright Definition lookup; tests whether the system can find definitions.& ``How is 'affected person' defined in the manual?'' & Exact definition from Section A.1 \\
+\addlinespace
+\textbf{Type 3} & \raggedright Conditional reasoning; tests the application of specific conditions. & ``Can an Authorised Dealer approve a capital goods import payment above R10 million at 100 percent of ex-factory cost?'' & No --- above R10 million, only up to 50 percent is permitted --- Section B.1(D)(ii)(b) \\
+\addlinespace
+\textbf{Type 4} & \raggedright Multi-hop cross-reference; tests cross-reference traversal (vector systems may miss components). & ``What are the conditions a DTMC must satisfy regarding its place of management and tax residency?'' & Requires Section B.2(E) plus definitions in A.1 \\
+\addlinespace
+\textbf{Type 5} & \raggedright Procedural sequence; tests multi-step process reconstruction. & ``What steps must an Authorised Dealer follow when a client's import goods have not arrived within four months of payment?'' & Spans multiple subsections of B.1(F) \\
+\bottomrule
+\end{tabular}
+\end{table}
+ 
+
+\newpage
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Quantitative performance measures using RAGAS}
+Retrieval-Augmented Generation Assessment (\textbf{RAGAS}) is an open-source evaluation framework designed specifically to test and assess Large Language Model (LLM) applications built using retrieval-augmented generation \footnote{\url{https://www.ragas.io/}}.RAGAS uses an LLM as a judge, in which the language model evaluates pipeline components without requiring human intervention, \cite{ragasPaper}.
+
+\subsubsection{Applying RAGAS to RAG and GraphRAG}
+Standard RAG systems retrieve unstructured text chunks from a vector database based on semantic similarity, \textbf{GraphRAG} utilizes a knowledge graph structure to capture entities, relationships, and global community summaries, \cite{LocaltoGlobal}. Evaluating GraphRAG requires adapting the core evaluation pipeline to handle multi-hop reasoning, structural connectivity, and hierarchical summaries, \cite{ragaskgeval}.
+
+\begin{itemize}
+    \item \textbf{Standard Vector RAG:} Evaluated on chunk relevance, precision of lexical/ semantic match, and local faithfulness of generated answers to retrieved text segments, \cite{ragasPaper}.
+    \item \textbf{GraphRAG:} Evaluated on multi-hop path relevance, entity coverage, community level global summarization faithfulness, and structural precision (ensuring graph traversal paths do not introduce irrelevant semantic noise), \cite{LocaltoGlobal}.
+\end{itemize}
+
+\subsubsection{Core Metrics and Mathematical Formulations}
+RAGAS measures performance across four domains, categorised into retriever-centric and generator-centric metrics\footnote{\url{https://www.confident-ai.com/blog/rag-evaluation-metrics-answer-relevancy-faithfulness-and-more}}.
+
+\subsubsection{Faithfulness (Generator Metric)}
+Faithfulness measures how consistent a response is with the retrieved context and ranges from 0 to 1, with 1 indicating better consistency . A response is faithful if all its claims can be supported by the retrieved context. 
+
+The score is calculated as:
+\begin{equation}
+\text{Faithfulness} = \frac{|\text{Number of claims in the response supported by the retrieved context}|}{|\text{Total number of claims in the response}|}
+\end{equation}
+
+\subsubsection{Answer Relevancy (Generator Metric)}
+The Answer Relevancy metric measures how relevant a response is and ranges from 0 to 1, with higher scores indicating better alignment with the user input. 
+This metric is calculated as follows\footnote{\url{https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/faithfulness/}}: 
+
+\begin{enumerate}
+    \item Generate a set of artificial questions based on the response. These questions are designed to reflect the content of the response. 
+    \item Compute the cosine similarity between the embedding of the user input () and the embedding of each generated question. 
+    \item Take the average of these cosine similarity scores to get the \textbf{Answer Relevancy}: 
+\end{enumerate}
+
+ 
+The score is calculated via average cosine similarity:
+\begin{equation}
+\text{Answer Relevancy} = \frac{1}{N} \sum_{i=1}^{N} \text{cosine similarity}\left(E_{q_i}, E_o\right)
+\end{equation}
+where $E_{q_i}$ represents the $i^{\mathrm{th}}$  generated question, $E_o$  is the emedding of the user input and $N$ is the number of generated questions.
+
+\subsubsection{Context Precision (Retriever Metric)}
+Context Precision is a metric that evaluates the retriever's ability to rank relevant chunks higher than irrelevant ones for a given query in the retrieved context. Specifically, it assesses the degree to which relevant chunks in the retrieved context are placed at the top of the ranking. \footnote{\url{https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_precision/}}
+
+It is calculated as the mean of the precision@k for each chunk in the context. Precision@k is the ratio of the number of relevant chunks at rank k to the total number of chunks at rank k.
+
+For top-$K$ retrieved items, the precision at rank $k$ is weighted by relevance indicators:
+\begin{equation}
+\text{Context Precision@K} = \frac{\sum_{k=1}^{K} \left(\text{Precision@k} \times v_k\right)}{\text{Total number of relevant items in top  K results}}
+\end{equation}
+
+\begin{equation}
+\text{Precision@K} = \frac{\sum_{k=1}^{K} \left(\text{true positives@k} \right)}{\text{true positives@k + false positives@k}}
+\end{equation}
+where $v_k \in \{0, 1\}$ indicates whether the chunk at rank $k$ is relevant.
+
+\subsubsection{Context Recall (Retriever Metric)}
+Context Recall measures how many of the relevant documents (or pieces of information) were successfully retrieved. It focuses on not missing important results. Higher recall means fewer relevant documents were left out. In short, recall is about not missing anything important.  \footnote{\url{https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_recall/}}
+
+Using ground-truth sentences as the reference set:
+\begin{equation}
+\text{Context Recall} = \frac{\text{Number of claims in the reference supported by the retrieved context}}{\text{Total number of claims in the reference}}
+\end{equation}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newpage
+\section{Results}
+\subsection{RAG} 
+
+The following screenshots are the models answers to the example queries in Table \ref{tab:evaluation_query_types}. The red icon is the users question and the yellow icon is the LLMs response through a web based chat interface.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{Screenshot 2026-10-17 at 15-01-32 Chat · Streamlit.png}
+    \caption{Query Type 1}
+    \label{fig:query1}
+\end{figure}
+In Figure \ref{fig:query1} we see that the system has correctly found the amount that answers the users question with a correct citation to the relevant sections in the manual.
+ 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{Screenshot 2026-10-17 at 15-02-09 Chat · Streamlit.png}
+    \caption{Query Type 2}
+    \label{fig:query2}
+\end{figure}
+
+In Figure \ref{fig:query2} the system has  answered correctly and has preserved the hierarchical structure of the definition, cites the exact page on which the definition appears and the related sections of the manual where the definition is used again, sections J(B) and J(C) . Figure \ref{fig:affected_person_definition} is a screenshot of the definition found in the manual on page 15. 
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{affected_person.PNG}
+    \caption{Definition of "Affected Person" from the manual}
+    \label{fig:affected_person_definition}
+\end{figure}
+
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{Screenshot 2026-10-17 at 15-02-59 Chat · Streamlit.png}
+    \caption{Query Type 3}
+    \label{fig:query3}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{Screenshot 2026-10-17 at 15-05-19 Chat · Streamlit.png}
+    \caption{Query Type 4}
+    \label{fig:query4}
+\end{figure}
+With this query the LLM has failed to generate a reply to the users question. The aim of the Type 4 query is to evaluate the multi-hop capability of the RAG based system which is expected behaviour given that the correct answer relies on a definition in section A.1 of what a "DTMC" is and the section in B.2(E) that lays out the procedure that should be followed. Although it recognised section B.2 in its references, it has failed to pinpoint the exact subsection, E, where the answer to the users question is. 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{Screenshot 2026-10-17 at 15-06-19 Chat · Streamlit.png}
+    \caption{Query Type 5}
+    \label{fig:query5}
+\end{figure}
+In Query Type 5 the system has answered the users question with a summarization  of different sections of the manual. The correct answer to this lies within section B.1(F) but the system has found linked to other sections, F.2 which deals with regulation regarding imported and exported goods. 
+
+
+
+\newpage
+\subsection{Research Tools}
+
+\begin{description}
+    \item[\textbf{Document Preparation and Bibliographic Management: \LaTeX\ and Bib\TeX}] \hfill \\
+    Used for the preparation, formatting, and version control of the proposal and dissertation, including automated cross-referencing, equation numbering, and citation management via \texttt{natbib}.
+
+    \item[\textbf{Knowledge Graph: GraphRAG}] \hfill \\
+    Microsoft's GraphRAG library is used to construct the knowledge graph from the regulatory corpus, covering document chunking, LLM-based entity and relation extraction, and Leiden community detection to generate the hierarchical community summaries used for global sensemaking queries.
+
+    \item[\textbf{Knowledge Graph Storage and Querying: Neo4j}] \hfill \\
+    A graph database storing the relationships in the knowledge graph.  
+
+   \item[\textbf{General Implementation: Python}] \hfill \\
+    Python is the primary programming language used throughout the investigation. The streamlit python package is used as a user interface. 
+
+    \item[\textbf{Large Language Model: gemini-3.5-flash-lite}]  \hfill \\
+    The main LLM used in the investigation. Accessed via the Google API.
+
+    \item[\textbf{Reference Infrastructure and Repository Control: Git and GitHub}] \hfill \\
+    Used for version control of code, prompts, and the knowledge graph construction pipeline, and to maintain a reproducible record of experimental changes across the research period. The source code is made publicly available. 
+\end{description}
+
+
+
+\newpage
+\section{Conclusion}
+Preliminary quantitative results for the RAG and KG-RAG systems are still in development and will be finalised in the final submission. In the screenshots of the RAG system, it has shown that the underlying RAG system works well as a question and answer tool.  
+
+
+\newpage
+% --------------------------------------------------
+%     SECTION 6 : REFERENCES
+% --------------------------------------------------
+
+%\addcontentsline{toc}{section}{References}
+
+%\bibliography{02_References}
+\printbibliography[heading=bibintoc, title={References}]
+
+
+\end{document}
